@@ -1,0 +1,95 @@
+---
+title: "Saad Najem"
+subtitle: "Data Analytics · Reproducible Reporting · Interactive Web Apps"
+about:
+  template: trestles
+  image: images/profile.png
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/saad-najem-664222419/
+    - icon: github
+      text: GitHub
+      href: https://github.com/saadmhd0307-sudo
+    - icon: envelope
+      text: Email
+      href: mailto:smnajem@cpp.edu
+---
+
+## Welcome
+
+Hi, and thanks for stopping by. I built this site to bring together a few things
+I have been learning: how to turn data into something people can actually explore,
+how to write reports that anyone can reproduce, and how to build small interactive
+web apps. Everything here was made with Quarto, R, and Shiny, and the whole site
+is published to both Quarto Pub and GitHub Pages.
+
+Feel free to use the menu at the top to look around. You will find an interactive
+Summer Olympics dashboard, along with two sets of lecture notes I wrote to explain
+Shiny and Shinylive to a colleague.
+
+## Career Aspiration
+
+I want to work at the point where data and decisions meet. So much useful
+information sits locked away in spreadsheets and systems, and I enjoy the work of
+pulling it out, making sense of it, and presenting it in a way that a
+non-technical audience can understand at a glance. My goal is to grow into a data
+analyst role where I can build clear dashboards, write reproducible analysis, and
+help teams make better calls based on what the numbers are really saying. Along
+the way I am steadily building up my skills in R, Python, and SQL so I can handle
+a project from raw data all the way to a polished, interactive result.
+
+## Skills
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+### Data & Analytics
+- Exploring and cleaning messy data
+- Turning numbers into clear visuals
+- Reproducible reporting with Quarto
+- Building dashboards people can use
+- Summarising findings for any audience
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Tools & Programming
+- R and the tidyverse
+- Python for data work
+- SQL for querying data
+- Shiny and Shinylive apps
+- Excel modelling and analysis
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Communication
+- Writing clear technical notes
+- Telling stories with data
+- Presenting to stakeholders
+- Explaining ideas simply
+- Working across teams
+:::
+
+:::
+
+## Education
+
+::: {.callout-note appearance="minimal" icon="false"}
+### California State Polytechnic University, Pomona
+Coursework in analytics and applied computing, including this project on Quarto
+websites, dashboards, and reproducible reporting.
+:::
+
+::: {.callout-note appearance="minimal" icon="false"}
+### Continuous Learning in Data Analytics
+Ongoing self-directed study in Quarto, R, Shiny, and Shinylive, which is what this
+portfolio website grew out of.
+:::
+
+---
+
+*This website was created as part of Module 10. It shows what I have learned about
+Quarto websites, dashboards, and literate programming, and it is published to both
+Quarto Pub and GitHub Pages.*

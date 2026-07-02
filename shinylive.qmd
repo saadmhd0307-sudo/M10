@@ -1,0 +1,119 @@
+---
+title: "Essay on Shiny Live"
+subtitle: "Lecture notes for colleagues: serverless Shiny with Shinylive"
+author: "Saad Najem"
+date: last-modified
+toc-depth: 3
+---
+
+::: {.callout-tip appearance="simple"}
+**The task (prompt).** *In Step 3, you learned about serverless Shiny apps with
+"Shinylive." Assume you are explaining it to your coworkers:*
+
+- *What is Shinylive?*
+- *How does it differ from the traditional Shiny app introduced in Step 2?*
+- *What are the pros and cons of Shinylive compared with Shiny Apps?*
+
+I take each of these questions in turn below.
+:::
+
+## What is Shinylive?
+
+Shinylive is a way to run a Shiny app entirely inside the user's own web browser,
+with no R server sitting behind it. In a normal setup, R runs on a server and sends
+the results back to the user over the internet. Shinylive flips that around. It
+ships a lightweight version of R, or Python, right into the browser and runs the
+whole app locally on the visitor's computer.
+
+The technology that makes this possible is called WebAssembly, often shortened to
+Wasm. It lets languages like R and Python run at close to native speed inside any
+modern browser. The R engine that runs in the browser is called webR, and the
+Python version is called Pyodide. Shinylive bundles your app together with this
+engine into a set of plain static files: some HTML, some JavaScript, and your data.
+Because the result is just static files, you can host a Shinylive app anywhere that
+serves web pages, including GitHub Pages, Quarto Pub, or Netlify. Those are the very
+same places this portfolio site lives.
+
+::: {.callout-note}
+Put simply: a normal Shiny app is a program that needs a server. A Shinylive app is
+a self contained web page that happens to carry R inside it.
+:::
+
+## How Shinylive differs from a traditional Shiny app
+
+The apps you write look almost the same either way. Same `ui`, same `server`, same
+reactivity. What changes is where the code runs and what you need in order to host
+it.
+
+| Aspect | Traditional Shiny (Step 2) | Shinylive (Step 3) |
+|---|---|---|
+| **Where R runs** | On a server (shinyapps.io, Shiny Server, Posit Connect) | In the visitor's browser (webR or Pyodide) |
+| **Hosting needed** | A live server that keeps R running | Any static file host such as GitHub Pages, Quarto Pub, or Netlify |
+| **Cost** | Server or hosting fees, plus usage limits | Effectively free static hosting |
+| **Startup** | Loads quickly, since the server is already running | First load is slower, because the browser downloads the R engine |
+| **Scaling** | The server must handle every user at once | Each user runs their own copy, so it scales endlessly for free |
+| **Data privacy** | Data is sent to and processed on the server | Data stays on the user's own machine |
+| **Package support** | Any R package on CRAN | Only packages that have been compiled to WebAssembly |
+| **Heavy computation** | Uses the full power of the server | Limited by whatever device the user has |
+
+The short version is that Shinylive trades a heavier first load and a few
+limitations for the huge convenience of free hosting with no server to manage.
+
+## Pros and cons of Shinylive compared with Shiny Apps
+
+### Advantages of Shinylive
+
+- **No server to run or pay for.** This is the headline benefit. You publish a set
+  of static files and you are done. There is no shinyapps.io subscription and no
+  server to look after.
+- **Free and effortless scaling.** Because each visitor runs the app on their own
+  computer, one user or ten thousand users cost you exactly the same, which is
+  nothing. There is no server to overload.
+- **Fits neatly with Quarto.** A Shinylive app can be dropped straight into a Quarto
+  document or website like this one, and published to GitHub Pages or Quarto Pub in
+  the same workflow.
+- **Better data privacy.** The data never leaves the user's browser, which is
+  appealing when the information is sensitive.
+- **Great for teaching and demos.** It is easy to reproduce, easy to share with a
+  single link, and impossible for one user to break for everyone else, since each
+  person has their own copy.
+
+### Disadvantages of Shinylive
+
+- **Slow first load.** The browser has to download the R or Python engine and any
+  packages before the app will start. That can be several megabytes and take a few
+  seconds, especially on someone's first visit.
+- **Limited set of packages.** Only packages that have been compiled to WebAssembly
+  will work. Many common ones are supported, but not all, and some with heavy system
+  requirements may never be.
+- **Runs on the user's hardware.** A large dataset or a heavy calculation may be slow
+  or run out of memory on a modest laptop or a phone, whereas a real server can be
+  sized to cope.
+- **No server side secrets or live databases.** Since everything runs in the browser,
+  you cannot safely store API keys, and connecting to a private production database
+  is awkward or simply not possible. The data usually has to be bundled in or fetched
+  from a public source.
+- **Bigger download.** The bundle is much larger than an ordinary web page because it
+  carries the whole language runtime with it.
+
+## When I would reach for each one
+
+::: {.callout-important appearance="simple"}
+**Reach for Shinylive** when the app is a demo, a teaching tool, a public portfolio
+piece, or a small tool over a modest dataset. Anywhere free hosting with no server
+matters and the data is not enormous.
+
+**Reach for traditional Shiny** when you need heavy computation, any R package at
+all, a live link to an internal database, server side secrets, or fast repeated
+startups for lots of everyday users.
+:::
+
+## Summary
+
+Shinylive runs a Shiny app entirely in the browser using WebAssembly, which removes
+the need for an R server. Compared with the traditional Shiny from Step 2, it swaps
+paid, server based hosting for free static hosting and free scaling. The price you
+pay is a slower first load, a smaller set of available packages, and a reliance on
+the user's own hardware. For portfolios, demos, and teaching it is often the better
+choice. For heavy, data connected production tools, the classic server based Shiny
+still comes out ahead.

@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Saad Najem | Data & Analytics Portfolio"
+  description: "A Quarto website showcasing a Summer Olympics dashboard and lecture notes on Shiny and Shinylive."
+  navbar:
+    background: primary
+    search: true
+    left:
+      - href: index.qmd
+        text: Home
+      - href: dashboard.qmd
+        text: Dashboard
+      - href: shiny-apps.qmd
+        text: Essay on Shiny Apps
+      - href: shinylive.qmd
+        text: Essay on Shiny Live
+    right:
+      - icon: github
+        href: https://github.com/saadmhd0307-sudo/M10
+        aria-label: GitHub
+  page-footer:
+    center: "© 2026 Saad Najem · Built with Quarto"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    toc-location: right
+    toc-title: "On this page"
+    code-fold: true
+    code-tools: true
+    code-copy: true
+    css: styles.css
+    smooth-scroll: true
+    anchor-sections: true
+
+execute:
+  freeze: auto
+  warning: false
+  message: false

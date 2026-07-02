@@ -1,0 +1,160 @@
+---
+title: "Essay on Shiny Apps"
+subtitle: "Lecture notes for colleagues: building interactive web apps with Shiny"
+author: "Saad Najem"
+date: last-modified
+toc-depth: 3
+---
+
+::: {.callout-tip appearance="simple"}
+**The task (prompt).** *In Step 2, you learned how to build an interactive web
+app using Shiny. Assume your coworkers are interested in learning about it and
+that you are helping them. Create a lecture note that you can use to teach
+them.*
+
+What follows are the notes I would use to walk a colleague through Shiny, from
+nothing at all to a working app.
+:::
+
+## What is Shiny?
+
+Shiny is a tool that lets you build interactive web applications straight from R,
+and more recently from Python too, without having to write any HTML, CSS, or
+JavaScript by hand. You write ordinary R code, and Shiny turns it into a live web
+page where people can move sliders, pick things from dropdowns, upload files, and
+watch plots, tables, and text update instantly in response.
+
+The one idea to hold on to is this: a Shiny app is a conversation between the user
+and your R code. The user changes something on the page, your code reacts, and new
+results appear. That back and forth is what people mean by "reactivity," and it is
+the thing that makes a Shiny app feel alive compared to a report that just sits
+there.
+
+## Why should we care?
+
+We already write our analysis in R or in Excel. The trouble with a finished report
+is that it is frozen in place. If a manager asks "what happens if we leave out
+these three clients?", we have to go back, change the code, run it again, and
+export a new version. A Shiny app hands that power to the person asking the
+question. They can tick a box or drag a slider and see the answer for themselves,
+right away. It turns a one time analysis into a tool people can keep using.
+
+## The anatomy of a Shiny app
+
+Every Shiny app is made of two moving parts, plus one line that starts it up.
+
+### 1. The UI (user interface)
+
+The UI describes what the user sees. It sets out the layout, the inputs, and the
+spots where results will show up. Inputs are things like `sliderInput()`,
+`selectInput()`, and `checkboxInput()`. The places where output will appear are
+things like `plotOutput()` and `tableOutput()`.
+
+### 2. The server
+
+The server describes what the app actually does. It holds the logic that reads the
+inputs and builds the outputs. Functions like `renderPlot()` and `renderTable()`
+live here. Whenever an input changes, Shiny quietly re-runs the piece of server
+code that depends on it. That is reactivity in action.
+
+### 3. `shinyApp(ui, server)`
+
+This single line joins the two halves together and launches the app.
+
+## A minimal working example
+
+Here is the smallest app that still does something useful. It draws a histogram,
+and the user controls how many bars it has with a slider. The code is here for
+teaching and is not run on this static site.
+
+```r
+library(shiny)
+
+# 1. UI ---------------------------------------------------------
+ui <- fluidPage(
+  titlePanel("Old Faithful Eruptions"),
+  sidebarLayout(
+    sidebarPanel(
+      sliderInput(
+        inputId = "bins",
+        label   = "Number of bins:",
+        min = 5, max = 50, value = 20
+      )
+    ),
+    mainPanel(
+      plotOutput(outputId = "histogram")
+    )
+  )
+)
+
+# 2. Server -----------------------------------------------------
+server <- function(input, output, session) {
+  output$histogram <- renderPlot({
+    x    <- faithful$waiting
+    bins <- seq(min(x), max(x), length.out = input$bins + 1)
+    hist(x, breaks = bins, col = "#2c7fb8", border = "white",
+         xlab = "Waiting time (minutes)",
+         main = "Waiting time between eruptions")
+  })
+}
+
+# 3. Launch -----------------------------------------------------
+shinyApp(ui = ui, server = server)
+```
+
+Notice how the two halves connect. The slider is given `inputId = "bins"`, and in
+the server we read it as `input$bins`. The plot is given `outputId = "histogram"`,
+and we fill it with `output$histogram`. Those matching names are the whole trick.
+
+## How reactivity actually works
+
+::: {.callout-note}
+Think of the server as a set of recipes that Shiny only cooks again when one of
+the ingredients changes. If nobody touches the slider, the histogram is never
+redrawn. That laziness is exactly what keeps a Shiny app fast.
+:::
+
+Three building blocks cover almost everything you will need:
+
+1. **`render*()` functions** build an output such as a plot, a table, or some
+   text, and rerun on their own whenever an input they rely on changes.
+2. **`reactive()`** creates a reusable, cached calculation. If several outputs all
+   need the same filtered dataset, work it out once inside a `reactive()` and share
+   it, rather than repeating the same filter in every output.
+3. **`observeEvent()` and `eventReactive()`** run code only when a particular thing
+   happens, such as a button being clicked. These are perfect for an "Apply"
+   button, so the app waits instead of recomputing on every single keystroke.
+
+## How you run and share a Shiny app
+
+- **On your own machine**, click "Run App" in RStudio, or call `shiny::runApp()`.
+  The app opens in your browser, but R on your computer is doing the work behind
+  the scenes.
+- **For other people to use it**, you deploy it somewhere that keeps R running in
+  the background. The common choices are shinyapps.io, which is managed for you by
+  Posit, or a server you run yourself with Shiny Server or Posit Connect.
+
+Here is the key point to carry into the next set of notes. A traditional Shiny app
+always needs a live R server running somewhere to answer the user's clicks. That
+single requirement is exactly what Shinylive does away with.
+
+## A few good habits I would pass on to the team
+
+- Give every input a clear label. Remember the app is for people who are not
+  looking at your code.
+- Load your data once at the top of the script, outside the server, so it is not
+  read again on every interaction.
+- Use `reactive()` to avoid copying and pasting the same filtering logic in several
+  places.
+- Add a download button with `downloadHandler()` so people can export what they
+  see. Anyone who works with numbers loves being able to save a result.
+- Test with realistic amounts of data before you share it.
+
+## Summary
+
+Shiny lets us turn our R analysis into interactive tools built from two parts: a UI
+that decides what people see, and a server that decides what happens. They are tied
+together by matching input and output names and driven by reactivity. The one real
+cost is that a traditional Shiny app needs a live R server to work, which leads
+neatly into the next question. Can we keep the interactivity but get rid of the
+server?

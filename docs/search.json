@@ -1,0 +1,142 @@
+[
+  {
+    "objectID": "shinylive.html",
+    "href": "shinylive.html",
+    "title": "Essay on Shiny Live",
+    "section": "",
+    "text": "The task (prompt). In Step 3, you learned about serverless Shiny apps with “Shinylive.” Assume you are explaining it to your coworkers:\n\nWhat is Shinylive?\nHow does it differ from the traditional Shiny app introduced in Step 2?\nWhat are the pros and cons of Shinylive compared with Shiny Apps?\n\nI take each of these questions in turn below."
+  },
+  {
+    "objectID": "shinylive.html#what-is-shinylive",
+    "href": "shinylive.html#what-is-shinylive",
+    "title": "Essay on Shiny Live",
+    "section": "What is Shinylive?",
+    "text": "What is Shinylive?\nShinylive is a way to run a Shiny app entirely inside the user’s own web browser, with no R server sitting behind it. In a normal setup, R runs on a server and sends the results back to the user over the internet. Shinylive flips that around. It ships a lightweight version of R, or Python, right into the browser and runs the whole app locally on the visitor’s computer.\nThe technology that makes this possible is called WebAssembly, often shortened to Wasm. It lets languages like R and Python run at close to native speed inside any modern browser. The R engine that runs in the browser is called webR, and the Python version is called Pyodide. Shinylive bundles your app together with this engine into a set of plain static files: some HTML, some JavaScript, and your data. Because the result is just static files, you can host a Shinylive app anywhere that serves web pages, including GitHub Pages, Quarto Pub, or Netlify. Those are the very same places this portfolio site lives.\n\n\n\n\n\n\nNote\n\n\n\nPut simply: a normal Shiny app is a program that needs a server. A Shinylive app is a self contained web page that happens to carry R inside it."
+  },
+  {
+    "objectID": "shinylive.html#how-shinylive-differs-from-a-traditional-shiny-app",
+    "href": "shinylive.html#how-shinylive-differs-from-a-traditional-shiny-app",
+    "title": "Essay on Shiny Live",
+    "section": "How Shinylive differs from a traditional Shiny app",
+    "text": "How Shinylive differs from a traditional Shiny app\nThe apps you write look almost the same either way. Same ui, same server, same reactivity. What changes is where the code runs and what you need in order to host it.\n\n\n\n\n\n\n\n\nAspect\nTraditional Shiny (Step 2)\nShinylive (Step 3)\n\n\n\n\nWhere R runs\nOn a server (shinyapps.io, Shiny Server, Posit Connect)\nIn the visitor’s browser (webR or Pyodide)\n\n\nHosting needed\nA live server that keeps R running\nAny static file host such as GitHub Pages, Quarto Pub, or Netlify\n\n\nCost\nServer or hosting fees, plus usage limits\nEffectively free static hosting\n\n\nStartup\nLoads quickly, since the server is already running\nFirst load is slower, because the browser downloads the R engine\n\n\nScaling\nThe server must handle every user at once\nEach user runs their own copy, so it scales endlessly for free\n\n\nData privacy\nData is sent to and processed on the server\nData stays on the user’s own machine\n\n\nPackage support\nAny R package on CRAN\nOnly packages that have been compiled to WebAssembly\n\n\nHeavy computation\nUses the full power of the server\nLimited by whatever device the user has\n\n\n\nThe short version is that Shinylive trades a heavier first load and a few limitations for the huge convenience of free hosting with no server to manage."
+  },
+  {
+    "objectID": "shinylive.html#pros-and-cons-of-shinylive-compared-with-shiny-apps",
+    "href": "shinylive.html#pros-and-cons-of-shinylive-compared-with-shiny-apps",
+    "title": "Essay on Shiny Live",
+    "section": "Pros and cons of Shinylive compared with Shiny Apps",
+    "text": "Pros and cons of Shinylive compared with Shiny Apps\n\nAdvantages of Shinylive\n\nNo server to run or pay for. This is the headline benefit. You publish a set of static files and you are done. There is no shinyapps.io subscription and no server to look after.\nFree and effortless scaling. Because each visitor runs the app on their own computer, one user or ten thousand users cost you exactly the same, which is nothing. There is no server to overload.\nFits neatly with Quarto. A Shinylive app can be dropped straight into a Quarto document or website like this one, and published to GitHub Pages or Quarto Pub in the same workflow.\nBetter data privacy. The data never leaves the user’s browser, which is appealing when the information is sensitive.\nGreat for teaching and demos. It is easy to reproduce, easy to share with a single link, and impossible for one user to break for everyone else, since each person has their own copy.\n\n\n\nDisadvantages of Shinylive\n\nSlow first load. The browser has to download the R or Python engine and any packages before the app will start. That can be several megabytes and take a few seconds, especially on someone’s first visit.\nLimited set of packages. Only packages that have been compiled to WebAssembly will work. Many common ones are supported, but not all, and some with heavy system requirements may never be.\nRuns on the user’s hardware. A large dataset or a heavy calculation may be slow or run out of memory on a modest laptop or a phone, whereas a real server can be sized to cope.\nNo server side secrets or live databases. Since everything runs in the browser, you cannot safely store API keys, and connecting to a private production database is awkward or simply not possible. The data usually has to be bundled in or fetched from a public source.\nBigger download. The bundle is much larger than an ordinary web page because it carries the whole language runtime with it."
+  },
+  {
+    "objectID": "shinylive.html#when-i-would-reach-for-each-one",
+    "href": "shinylive.html#when-i-would-reach-for-each-one",
+    "title": "Essay on Shiny Live",
+    "section": "When I would reach for each one",
+    "text": "When I would reach for each one\n\n\n\n\n\n\nReach for Shinylive when the app is a demo, a teaching tool, a public portfolio piece, or a small tool over a modest dataset. Anywhere free hosting with no server matters and the data is not enormous.\nReach for traditional Shiny when you need heavy computation, any R package at all, a live link to an internal database, server side secrets, or fast repeated startups for lots of everyday users."
+  },
+  {
+    "objectID": "shinylive.html#summary",
+    "href": "shinylive.html#summary",
+    "title": "Essay on Shiny Live",
+    "section": "Summary",
+    "text": "Summary\nShinylive runs a Shiny app entirely in the browser using WebAssembly, which removes the need for an R server. Compared with the traditional Shiny from Step 2, it swaps paid, server based hosting for free static hosting and free scaling. The price you pay is a slower first load, a smaller set of available packages, and a reliance on the user’s own hardware. For portfolios, demos, and teaching it is often the better choice. For heavy, data connected production tools, the classic server based Shiny still comes out ahead."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Saad Najem",
+    "section": "",
+    "text": "Hi, and thanks for stopping by. I built this site to bring together a few things I have been learning: how to turn data into something people can actually explore, how to write reports that anyone can reproduce, and how to build small interactive web apps. Everything here was made with Quarto, R, and Shiny, and the whole site is published to both Quarto Pub and GitHub Pages.\nFeel free to use the menu at the top to look around. You will find an interactive Summer Olympics dashboard, along with two sets of lecture notes I wrote to explain Shiny and Shinylive to a colleague."
+  },
+  {
+    "objectID": "index.html#welcome",
+    "href": "index.html#welcome",
+    "title": "Saad Najem",
+    "section": "",
+    "text": "Hi, and thanks for stopping by. I built this site to bring together a few things I have been learning: how to turn data into something people can actually explore, how to write reports that anyone can reproduce, and how to build small interactive web apps. Everything here was made with Quarto, R, and Shiny, and the whole site is published to both Quarto Pub and GitHub Pages.\nFeel free to use the menu at the top to look around. You will find an interactive Summer Olympics dashboard, along with two sets of lecture notes I wrote to explain Shiny and Shinylive to a colleague."
+  },
+  {
+    "objectID": "index.html#career-aspiration",
+    "href": "index.html#career-aspiration",
+    "title": "Saad Najem",
+    "section": "Career Aspiration",
+    "text": "Career Aspiration\nI want to work at the point where data and decisions meet. So much useful information sits locked away in spreadsheets and systems, and I enjoy the work of pulling it out, making sense of it, and presenting it in a way that a non-technical audience can understand at a glance. My goal is to grow into a data analyst role where I can build clear dashboards, write reproducible analysis, and help teams make better calls based on what the numbers are really saying. Along the way I am steadily building up my skills in R, Python, and SQL so I can handle a project from raw data all the way to a polished, interactive result."
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Saad Najem",
+    "section": "Skills",
+    "text": "Skills\n\n\nData & Analytics\n\nExploring and cleaning messy data\nTurning numbers into clear visuals\nReproducible reporting with Quarto\nBuilding dashboards people can use\nSummarising findings for any audience\n\n\n\nTools & Programming\n\nR and the tidyverse\nPython for data work\nSQL for querying data\nShiny and Shinylive apps\nExcel modelling and analysis\n\n\n\nCommunication\n\nWriting clear technical notes\nTelling stories with data\nPresenting to stakeholders\nExplaining ideas simply\nWorking across teams"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Saad Najem",
+    "section": "Education",
+    "text": "Education\n\n\n\n\n\n\nNoteCalifornia State Polytechnic University, Pomona\n\n\n\nCoursework in analytics and applied computing, including this project on Quarto websites, dashboards, and reproducible reporting.\n\n\n\n\n\n\n\n\nNoteContinuous Learning in Data Analytics\n\n\n\nOngoing self-directed study in Quarto, R, Shiny, and Shinylive, which is what this portfolio website grew out of.\n\n\n\nThis website was created as part of Module 10. It shows what I have learned about Quarto websites, dashboards, and literate programming, and it is published to both Quarto Pub and GitHub Pages."
+  },
+  {
+    "objectID": "shiny-apps.html",
+    "href": "shiny-apps.html",
+    "title": "Essay on Shiny Apps",
+    "section": "",
+    "text": "The task (prompt). In Step 2, you learned how to build an interactive web app using Shiny. Assume your coworkers are interested in learning about it and that you are helping them. Create a lecture note that you can use to teach them.\nWhat follows are the notes I would use to walk a colleague through Shiny, from nothing at all to a working app."
+  },
+  {
+    "objectID": "shiny-apps.html#what-is-shiny",
+    "href": "shiny-apps.html#what-is-shiny",
+    "title": "Essay on Shiny Apps",
+    "section": "What is Shiny?",
+    "text": "What is Shiny?\nShiny is a tool that lets you build interactive web applications straight from R, and more recently from Python too, without having to write any HTML, CSS, or JavaScript by hand. You write ordinary R code, and Shiny turns it into a live web page where people can move sliders, pick things from dropdowns, upload files, and watch plots, tables, and text update instantly in response.\nThe one idea to hold on to is this: a Shiny app is a conversation between the user and your R code. The user changes something on the page, your code reacts, and new results appear. That back and forth is what people mean by “reactivity,” and it is the thing that makes a Shiny app feel alive compared to a report that just sits there."
+  },
+  {
+    "objectID": "shiny-apps.html#why-should-we-care",
+    "href": "shiny-apps.html#why-should-we-care",
+    "title": "Essay on Shiny Apps",
+    "section": "Why should we care?",
+    "text": "Why should we care?\nWe already write our analysis in R or in Excel. The trouble with a finished report is that it is frozen in place. If a manager asks “what happens if we leave out these three clients?”, we have to go back, change the code, run it again, and export a new version. A Shiny app hands that power to the person asking the question. They can tick a box or drag a slider and see the answer for themselves, right away. It turns a one time analysis into a tool people can keep using."
+  },
+  {
+    "objectID": "shiny-apps.html#the-anatomy-of-a-shiny-app",
+    "href": "shiny-apps.html#the-anatomy-of-a-shiny-app",
+    "title": "Essay on Shiny Apps",
+    "section": "The anatomy of a Shiny app",
+    "text": "The anatomy of a Shiny app\nEvery Shiny app is made of two moving parts, plus one line that starts it up.\n\n1. The UI (user interface)\nThe UI describes what the user sees. It sets out the layout, the inputs, and the spots where results will show up. Inputs are things like sliderInput(), selectInput(), and checkboxInput(). The places where output will appear are things like plotOutput() and tableOutput().\n\n\n2. The server\nThe server describes what the app actually does. It holds the logic that reads the inputs and builds the outputs. Functions like renderPlot() and renderTable() live here. Whenever an input changes, Shiny quietly re-runs the piece of server code that depends on it. That is reactivity in action.\n\n\n3. shinyApp(ui, server)\nThis single line joins the two halves together and launches the app."
+  },
+  {
+    "objectID": "shiny-apps.html#a-minimal-working-example",
+    "href": "shiny-apps.html#a-minimal-working-example",
+    "title": "Essay on Shiny Apps",
+    "section": "A minimal working example",
+    "text": "A minimal working example\nHere is the smallest app that still does something useful. It draws a histogram, and the user controls how many bars it has with a slider. The code is here for teaching and is not run on this static site.\nlibrary(shiny)\n\n# 1. UI ---------------------------------------------------------\nui &lt;- fluidPage(\n  titlePanel(\"Old Faithful Eruptions\"),\n  sidebarLayout(\n    sidebarPanel(\n      sliderInput(\n        inputId = \"bins\",\n        label   = \"Number of bins:\",\n        min = 5, max = 50, value = 20\n      )\n    ),\n    mainPanel(\n      plotOutput(outputId = \"histogram\")\n    )\n  )\n)\n\n# 2. Server -----------------------------------------------------\nserver &lt;- function(input, output, session) {\n  output$histogram &lt;- renderPlot({\n    x    &lt;- faithful$waiting\n    bins &lt;- seq(min(x), max(x), length.out = input$bins + 1)\n    hist(x, breaks = bins, col = \"#2c7fb8\", border = \"white\",\n         xlab = \"Waiting time (minutes)\",\n         main = \"Waiting time between eruptions\")\n  })\n}\n\n# 3. Launch -----------------------------------------------------\nshinyApp(ui = ui, server = server)\nNotice how the two halves connect. The slider is given inputId = \"bins\", and in the server we read it as input$bins. The plot is given outputId = \"histogram\", and we fill it with output$histogram. Those matching names are the whole trick."
+  },
+  {
+    "objectID": "shiny-apps.html#how-reactivity-actually-works",
+    "href": "shiny-apps.html#how-reactivity-actually-works",
+    "title": "Essay on Shiny Apps",
+    "section": "How reactivity actually works",
+    "text": "How reactivity actually works\n\n\n\n\n\n\nNote\n\n\n\nThink of the server as a set of recipes that Shiny only cooks again when one of the ingredients changes. If nobody touches the slider, the histogram is never redrawn. That laziness is exactly what keeps a Shiny app fast.\n\n\nThree building blocks cover almost everything you will need:\n\nrender*() functions build an output such as a plot, a table, or some text, and rerun on their own whenever an input they rely on changes.\nreactive() creates a reusable, cached calculation. If several outputs all need the same filtered dataset, work it out once inside a reactive() and share it, rather than repeating the same filter in every output.\nobserveEvent() and eventReactive() run code only when a particular thing happens, such as a button being clicked. These are perfect for an “Apply” button, so the app waits instead of recomputing on every single keystroke."
+  },
+  {
+    "objectID": "shiny-apps.html#how-you-run-and-share-a-shiny-app",
+    "href": "shiny-apps.html#how-you-run-and-share-a-shiny-app",
+    "title": "Essay on Shiny Apps",
+    "section": "How you run and share a Shiny app",
+    "text": "How you run and share a Shiny app\n\nOn your own machine, click “Run App” in RStudio, or call shiny::runApp(). The app opens in your browser, but R on your computer is doing the work behind the scenes.\nFor other people to use it, you deploy it somewhere that keeps R running in the background. The common choices are shinyapps.io, which is managed for you by Posit, or a server you run yourself with Shiny Server or Posit Connect.\n\nHere is the key point to carry into the next set of notes. A traditional Shiny app always needs a live R server running somewhere to answer the user’s clicks. That single requirement is exactly what Shinylive does away with."
+  },
+  {
+    "objectID": "shiny-apps.html#a-few-good-habits-i-would-pass-on-to-the-team",
+    "href": "shiny-apps.html#a-few-good-habits-i-would-pass-on-to-the-team",
+    "title": "Essay on Shiny Apps",
+    "section": "A few good habits I would pass on to the team",
+    "text": "A few good habits I would pass on to the team\n\nGive every input a clear label. Remember the app is for people who are not looking at your code.\nLoad your data once at the top of the script, outside the server, so it is not read again on every interaction.\nUse reactive() to avoid copying and pasting the same filtering logic in several places.\nAdd a download button with downloadHandler() so people can export what they see. Anyone who works with numbers loves being able to save a result.\nTest with realistic amounts of data before you share it."
+  },
+  {
+    "objectID": "shiny-apps.html#summary",
+    "href": "shiny-apps.html#summary",
+    "title": "Essay on Shiny Apps",
+    "section": "Summary",
+    "text": "Summary\nShiny lets us turn our R analysis into interactive tools built from two parts: a UI that decides what people see, and a server that decides what happens. They are tied together by matching input and output names and driven by reactivity. The one real cost is that a traditional Shiny app needs a live R server to work, which leads neatly into the next question. Can we keep the interactivity but get rid of the server?"
+  }
+]

@@ -1,0 +1,11 @@
+/.quarto/
+*_files/
+/.Rproj.user/
+.Rhistory
+.RData
+__pycache__/
+*.pyc
+.DS_Store
+/_freeze/
+
+**/*.quarto_ipynb

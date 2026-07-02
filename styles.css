@@ -1,0 +1,38 @@
+/* ---- Portfolio custom styling ---- */
+
+:root {
+  --brand: #2c7fb8;
+}
+
+/* Slightly wider, calmer body text */
+body {
+  font-size: 1.03rem;
+  line-height: 1.65;
+}
+
+/* Section headings get a subtle accent underline */
+h2 {
+  border-bottom: 2px solid rgba(44, 127, 184, 0.25);
+  padding-bottom: 0.25rem;
+  margin-top: 2rem;
+}
+
+/* Skill / education cards */
+.callout.callout-style-minimal {
+  border-left: 4px solid var(--brand);
+}
+
+/* Round profile image nicely on the about page */
+.about-image img {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Nicer tables */
+table {
+  font-size: 0.95rem;
+}
+
+/* Footer spacing */
+.nav-footer {
+  margin-top: 2rem;
+}
